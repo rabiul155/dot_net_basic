@@ -34,7 +34,7 @@ public class ProductsController : ControllerBase
     public async Task<IActionResult> Update(int id, UpdateProductRequest request, CancellationToken cancellationToken)
     {
         await _productService.UpdateAsync(id, request, cancellationToken);
-        return NoContent();
+        return Ok(await _productService.GetByIdAsync(id, cancellationToken));
     }
 
     [HttpDelete("{id:int}")]
