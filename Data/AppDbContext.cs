@@ -1,3 +1,4 @@
+using Dot_Net_Basic.Data.Configurations;
 using Dot_Net_Basic.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,7 +21,21 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // Applies every table configuration in Data/Configurations (column lengths, keys, indexes, relations).
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        // Manual way: registers each table configuration in Data/Configurations
+        // (column lengths, keys, indexes, relations) by name.
+        // When you add a new configuration class, add a line for it here. If you forget, EF Core
+        // gives no error: it silently ignores that class and uses its default rules.
+        modelBuilder.ApplyConfiguration(new CategoryConfiguration());
+        modelBuilder.ApplyConfiguration(new CustomerConfiguration());
+        modelBuilder.ApplyConfiguration(new OrderConfiguration());
+        modelBuilder.ApplyConfiguration(new OrderItemConfiguration());
+        modelBuilder.ApplyConfiguration(new ProductConfiguration());
+        modelBuilder.ApplyConfiguration(new ReviewConfiguration());
+
+        // Automatic way: finds and applies every IEntityTypeConfiguration<T> class in this project,
+        // so new configurations need no extra line. To switch back, uncomment the line below and
+        // remove the manual lines above.
+        
+        // modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }
