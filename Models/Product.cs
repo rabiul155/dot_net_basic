@@ -10,4 +10,11 @@ public class Product
 
     /// <summary>Optional category of the product.</summary>
     public int? CategoryId { get; set; }
+    public Category? Category { get; set; }
+
+    /// <summary>All reviews written for this product.</summary>
+    public List<Review> Reviews { get; set; } = new();
+
+    /// <summary>All order lines that contain this product.</summary>
+    public List<OrderItem> OrderItems { get; set; } = new();
 }

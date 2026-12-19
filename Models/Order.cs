@@ -6,6 +6,7 @@ public class Order
 
     /// <summary>The customer who placed the order.</summary>
     public int CustomerId { get; set; }
+    public Customer? Customer { get; set; }
 
     public DateTime CreatedAtUtc { get; set; }
     public decimal TotalAmount { get; set; }

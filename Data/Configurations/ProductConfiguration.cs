@@ -18,8 +18,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 
         // Database-level foreign key to Categories.
         // If a category is deleted, its products stay but lose their category (CategoryId becomes null).
-        builder.HasOne<Category>()
-            .WithMany()
+        builder.HasOne(p => p.Category)
+            .WithMany(c => c.Products)
             .HasForeignKey(p => p.CategoryId)
             .OnDelete(DeleteBehavior.SetNull);
     }

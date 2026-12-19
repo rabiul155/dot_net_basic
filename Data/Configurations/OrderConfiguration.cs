@@ -18,13 +18,13 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 
         // Items belong to the order: deleting an order deletes its items.
         builder.HasMany(o => o.Items)
-            .WithOne()
+            .WithOne(i => i.Order)
             .HasForeignKey(i => i.OrderId)
             .OnDelete(DeleteBehavior.Cascade);
 
         // A customer who has orders cannot be deleted (the API returns 409 Conflict).
-        builder.HasOne<Customer>()
-            .WithMany()
+        builder.HasOne(o => o.Customer)
+            .WithMany(c => c.Orders)
             .HasForeignKey(o => o.CustomerId)
             .OnDelete(DeleteBehavior.Restrict);
     }
