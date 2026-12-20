@@ -75,3 +75,29 @@ Content-Type: application/json
     { "productId": 1, "quantity": 2 }
   ]
 }
+
+### ---------- Reviews ----------
+GET {{baseUrl}}/reviews?productId=1
+
+###
+GET {{baseUrl}}/reviews/1
+
+###
+POST {{baseUrl}}/reviews
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "comment": "Great laptop"
+}
+
+###
+PUT {{baseUrl}}/reviews/1
+Content-Type: application/json
+
+{
+  "comment": "Still great after a month"
+}
+
+###
+DELETE {{baseUrl}}/reviews/1

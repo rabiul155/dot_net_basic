@@ -13,7 +13,7 @@ Data/
 Helpers/                    <- custom exceptions + database setup helpers
 Middleware/                 <- GlobalExceptionHandler: turns exceptions into JSON errors
 Migrations/                 <- EF Core migrations
-Models/                     <- database entities (Product, Category, Customer, Order, OrderItem)
+Models/                     <- database entities (Product, Category, Customer, Order, OrderItem, Review)
 Repositories/               <- database queries (interface + implementation)
 Services/                   <- business logic (interface + implementation)
 Program.cs                  <- registers everything and starts the app
@@ -30,6 +30,7 @@ A request flows: **Controller -> Service -> Repository -> AppDbContext -> Postgr
 | Categories | `/api/categories` | GET all, GET by id, POST, PUT, DELETE                       |
 | Customers  | `/api/customers`  | GET all, GET by id, POST, PUT, DELETE                       |
 | Orders     | `/api/orders`     | GET all (`?customerId=1` filter), GET by id, POST, DELETE   |
+| Reviews    | `/api/reviews`    | GET by product (`?productId=1` required), GET by id, POST, PUT, DELETE |
 
 ## Running
 
