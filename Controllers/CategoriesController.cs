@@ -16,31 +16,65 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<CategoryResponse>>> GetAll(CancellationToken cancellationToken)
-        => Ok(await _categoryService.GetAllAsync(cancellationToken));
+    public async Task<ActionResult<IReadOnlyList<CategoryResponse>>> GetAll(
+        CancellationToken cancellationToken)
+    {
+        var categories = await _categoryService.GetAllAsync(cancellationToken);
+
+        return Ok(categories);
+    }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<CategoryResponse>> GetById(int id, CancellationToken cancellationToken)
-        => Ok(await _categoryService.GetByIdAsync(id, cancellationToken));
+    public async Task<ActionResult<CategoryResponse>> GetById(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        var category = await _categoryService.GetByIdAsync(
+            id,
+            cancellationToken
+        );
+
+        return Ok(category);
+    }
 
     [HttpPost]
-    public async Task<ActionResult<CategoryResponse>> Create(CreateCategoryRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<CategoryResponse>> Create(
+        CreateCategoryRequest request,
+        CancellationToken cancellationToken)
     {
-        var category = await _categoryService.CreateAsync(request, cancellationToken);
+        var category = await _categoryService.CreateAsync(
+            request,
+            cancellationToken
+        );
+
         return CreatedAtAction(nameof(GetById), new { id = category.Id }, category);
     }
 
     [HttpPut("{id:int}")]
-    public async Task<IActionResult> Update(int id, UpdateCategoryRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> Update(
+        int id,
+        UpdateCategoryRequest request,
+        CancellationToken cancellationToken)
     {
-        await _categoryService.UpdateAsync(id, request, cancellationToken);
+        await _categoryService.UpdateAsync(
+            id,
+            request,
+            cancellationToken
+        );
+
         return NoContent();
     }
 
     [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    public async Task<IActionResult> Delete(
+        int id,
+        CancellationToken cancellationToken)
     {
-        await _categoryService.DeleteAsync(id, cancellationToken);
+        await _categoryService.DeleteAsync(
+            id,
+            cancellationToken
+        );
+
         return NoContent();
     }
 }
